@@ -15,7 +15,7 @@ jobs:
           dotnet-version: 8.0.x
       - name: Testes do Core
         run: dotnet test tests/BimFlow.Core.Tests -c Release --collect "XPlat Code Coverage" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: resultados-testes
@@ -37,7 +37,7 @@ jobs:
         run: dotnet build src/BimFlow.Revit -c Release -p:RevitVersion=${{ matrix.revit }} -o artifacts/addin
       - name: Publicar o servidor MCP
         run: dotnet publish src/BimFlow.Mcp -c Release -r win-x64 --self-contained false -o artifacts/mcp
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: BimFlow-Revit${{ matrix.revit }}
           path: artifacts
