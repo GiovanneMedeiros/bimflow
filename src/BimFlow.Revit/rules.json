@@ -1,0 +1,43 @@
+{
+  // Regras do Verificador de Padrões. Edite à vontade: o plugin relê este arquivo a cada verificação.
+  // Categorias usam a chave do Revit (OST_...), que é igual em qualquer idioma.
+  // Parâmetros aceitam nomes alternativos, para funcionar no Revit em português e em inglês.
+  "rules": [
+    {
+      "type": "materialRequired",
+      "code": "BF001",
+      "categories": ["OST_Walls", "OST_Floors", "OST_Roofs"],
+      "severity": "Error"
+    },
+    {
+      "type": "requiredParameter",
+      "code": "BF002",
+      "parameters": ["Mark", "Marca"],
+      "categories": ["OST_Doors", "OST_Windows"],
+      "severity": "Warning"
+    },
+    {
+      "type": "uniqueParameter",
+      "code": "BF003",
+      "parameters": ["Mark", "Marca"],
+      "categories": ["OST_Doors", "OST_Windows"],
+      "severity": "Error"
+    },
+    {
+      "type": "namingPattern",
+      "code": "BF004",
+      "pattern": "\\d{2,3}\\s*[xX]\\s*\\d{2,3}",
+      "target": "TypeName",
+      "categories": ["OST_Doors", "OST_Windows"],
+      "severity": "Warning",
+      "hint": "O tipo deve conter as dimensões, ex.: P1 - 80x210."
+    },
+    {
+      "type": "requiredParameter",
+      "code": "BF005",
+      "parameters": ["Name", "Nome"],
+      "categories": ["OST_Rooms"],
+      "severity": "Error"
+    }
+  ]
+}
