@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        revit: ["2025", "2026"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Testes do Core
+        run: dotnet test tests/BimFlow.Core.Tests -c Release
+      - name: Compilar o add-in
+        run: dotnet build src/BimFlow.Revit -c Release -p:RevitVersion=${{ matrix.revit }} -o artifacts/addin
+      - name: Publicar o servidor MCP
+        run: dotnet publish src/BimFlow.Mcp -c Release -r win-x64 --self-contained false -o artifacts/mcp
+      - name: Compactar
+        shell: pwsh
+        run: |
+          Copy-Item README.md, LICENSE, CHANGELOG.md artifacts/
+          Compress-Archive -Path artifacts/* -DestinationPath "BimFlow-${{ github.ref_name }}-Revit${{ matrix.revit }}.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: BimFlow-${{ github.ref_name }}-Revit${{ matrix.revit }}.zip
+          generate_release_notes: true

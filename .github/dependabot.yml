@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "Nice3point.Revit.Api.*"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
