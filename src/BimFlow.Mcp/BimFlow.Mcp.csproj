@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Servidor MCP (Model Context Protocol). Um cliente de IA (Claude Desktop, VS Code, etc.)
+    inicia este programa e conversa com ele por stdin/stdout. Ele repassa os pedidos ao Revit
+    pela ponte local do add-in.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BimFlow.Mcp</RootNamespace>
+    <AssemblyName>BimFlow.Mcp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BimFlow.Core\BimFlow.Core.csproj" />
+  </ItemGroup>
+
+</Project>

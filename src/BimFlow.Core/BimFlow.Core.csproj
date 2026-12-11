@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Lógica pura, sem nenhuma dependência do Revit.
+    Tudo que pode ser testado fora do Revit mora aqui: regras de verificação,
+    numeração, planejamento de pranchas, quantitativos, exportação e o protocolo da ponte com a IA.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BimFlow.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>
