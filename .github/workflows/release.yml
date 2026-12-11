@@ -30,7 +30,7 @@ jobs:
         run: |
           Copy-Item README.md, LICENSE, CHANGELOG.md artifacts/
           Compress-Archive -Path artifacts/* -DestinationPath "BimFlow-${{ github.ref_name }}-Revit${{ matrix.revit }}.zip"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: BimFlow-${{ github.ref_name }}-Revit${{ matrix.revit }}.zip
           generate_release_notes: true
