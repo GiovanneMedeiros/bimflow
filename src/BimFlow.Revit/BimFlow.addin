@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>BimFlow</Name>
+    <!-- O script de instalação ajusta este caminho para a pasta onde o add-in foi copiado. -->
+    <Assembly>BimFlow\BimFlow.Revit.dll</Assembly>
+    <FullClassName>BimFlow.Revit.App</FullClassName>
+    <ClientId>7B3E9C52-4F1A-4D2B-9C6E-2A8F51D0B7E4</ClientId>
+    <VendorId>BIMFLOW</VendorId>
+    <VendorDescription>BimFlow - automações para Revit</VendorDescription>
+  </AddIn>
+</RevitAddIns>
