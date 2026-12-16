@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\BimFlow.Core\BimFlow.Core.csproj" />
+    <ProjectReference Include="..\..\src\BimFlow.Mcp\BimFlow.Mcp.csproj" />
   </ItemGroup>
 
 </Project>
